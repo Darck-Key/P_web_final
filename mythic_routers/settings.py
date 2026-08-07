@@ -11,7 +11,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Clave secreta usada por Django en modo desarrollo.
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-change-me-for-local-development')
+SECRET_KEY = 'django-insecure-r9cn70c89w62^p_ra74v*ef34-*x^@nsj*5-&nw^6rp$^mde5o'
 
 # DEBUG=True muestra errores detallados durante el desarrollo.
 DEBUG = True
