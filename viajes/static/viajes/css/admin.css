@@ -1,0 +1,413 @@
+﻿/* Tema del panel de administracion de Django personalizado para Mythic Routers. */
+:root {
+    --primary: #7c1f32;
+    --secondary: #241626;
+    --accent: #b78c4a;
+    --primary-fg: #eee3cf;
+    --body-fg: #eee3cf;
+    --body-bg: #09080b;
+    --body-quiet-color: #b9ad9d;
+    --body-loud-color: #ffffff;
+    --header-color: #eee3cf;
+    --header-branding-color: #eee3cf;
+    --header-bg: #09080b;
+    --header-link-color: #b78c4a;
+    --breadcrumbs-fg: #eee3cf;
+    --breadcrumbs-link-fg: #b78c4a;
+    --breadcrumbs-bg: #241626;
+    --link-fg: #d7aa62;
+    --link-hover-color: #ffffff;
+    --link-selected-fg: #ffffff;
+    --hairline-color: rgba(183, 140, 74, 0.32);
+    --border-color: rgba(183, 140, 74, 0.38);
+    --error-fg: #ffb4c2;
+    --message-success-bg: rgba(58, 92, 63, 0.65);
+    --message-warning-bg: rgba(124, 89, 31, 0.68);
+    --message-error-bg: rgba(124, 31, 50, 0.68);
+    --darkened-bg: #141019;
+    --selected-bg: rgba(183, 140, 74, 0.16);
+    --selected-row: rgba(183, 140, 74, 0.16);
+    --button-fg: #eee3cf;
+    --button-bg: #7c1f32;
+    --button-hover-bg: #a93145;
+    --default-button-bg: #7c1f32;
+    --default-button-hover-bg: #a93145;
+    --close-button-bg: #241626;
+    --close-button-hover-bg: #7c1f32;
+    --delete-button-bg: #7c1f32;
+    --delete-button-hover-bg: #a93145;
+    --object-tools-fg: #eee3cf;
+    --object-tools-bg: #7c1f32;
+    --object-tools-hover-bg: #a93145;
+    color-scheme: dark;
+}
+
+html,
+body {
+    background:
+        radial-gradient(circle at 18% 8%, rgba(124, 31, 50, 0.22), transparent 28rem),
+        radial-gradient(circle at 85% 22%, rgba(183, 140, 74, 0.12), transparent 22rem),
+        linear-gradient(180deg, #09080b 0%, #141019 48%, #0d0b10 100%);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#header {
+    border-bottom: 1px solid rgba(183, 140, 74, 0.36);
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.46);
+}
+
+.mythic-admin-branding {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    line-height: 1.1;
+}
+
+.mythic-admin-branding a {
+    color: #eee3cf !important;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.mythic-admin-branding span {
+    color: #b78c4a;
+    font-family: Arial, sans-serif;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+}
+
+.mythic-view-site {
+    color: #b78c4a !important;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.module,
+.inline-group,
+#content-related,
+.dashboard .module,
+.change-list .filtered #changelist,
+#changelist .actions,
+.submit-row {
+    background: linear-gradient(180deg, rgba(36, 22, 38, 0.94), rgba(12, 10, 15, 0.96));
+    border: 1px solid rgba(183, 140, 74, 0.34);
+    border-radius: 6px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    color: #eee3cf;
+    background: linear-gradient(180deg, #7c1f32, #241626);
+    border-radius: 5px 5px 0 0;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+#content h1 {
+    color: #eee3cf;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+#content-main a,
+#content-related a,
+a:link,
+a:visited {
+    color: #d7aa62;
+}
+
+.object-tools a,
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    border: 1px solid rgba(183, 140, 74, 0.55);
+    border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(124, 31, 50, 0.22);
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+input,
+textarea,
+select,
+.vTextField {
+    color: #eee3cf;
+    background-color: rgba(9, 8, 11, 0.74);
+    border: 1px solid rgba(183, 140, 74, 0.42);
+    border-radius: 4px;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.vTextField:focus {
+    border-color: #b78c4a;
+    box-shadow: 0 0 0 0.18rem rgba(183, 140, 74, 0.18);
+}
+
+th,
+td,
+thead th,
+tbody th {
+    border-color: rgba(183, 140, 74, 0.24);
+}
+
+.row1,
+.row2 {
+    background: rgba(9, 8, 11, 0.38);
+}
+
+tr:hover,
+#changelist table tbody tr:hover {
+    background: rgba(124, 31, 50, 0.22);
+}
+
+div.breadcrumbs {
+    border-bottom: 1px solid rgba(183, 140, 74, 0.28);
+}
+
+/* Login del admin ajustado para que no se vea apretado ni desalineado. */
+.login #container {
+    width: min(92vw, 520px);
+    margin: 7vh auto 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(36, 22, 38, 0.94), rgba(8, 7, 10, 0.98));
+    border: 1px solid rgba(183, 140, 74, 0.46);
+    border-radius: 8px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+}
+
+.login #header {
+    height: auto;
+    min-height: 92px;
+    padding: 22px 28px 18px;
+    background: linear-gradient(180deg, #141019, #241626);
+    border-bottom: 1px solid rgba(183, 140, 74, 0.42);
+}
+
+.login #branding {
+    float: none;
+    width: 100%;
+}
+
+.login .mythic-admin-branding {
+    align-items: center;
+    text-align: center;
+}
+
+.login .mythic-admin-branding a {
+    font-size: 1.75rem;
+    letter-spacing: 0;
+}
+
+.login .mythic-admin-branding span {
+    font-size: 0.82rem;
+}
+
+.login #content {
+    padding: 34px 32px 30px;
+}
+
+.login #content-main {
+    width: 100%;
+}
+
+.login form {
+    margin: 0;
+}
+
+.login .form-row {
+    padding: 0 0 18px;
+}
+
+.login .form-row label {
+    display: block;
+    margin: 0 0 8px;
+    color: #eee3cf;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.login .form-row input {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.65rem 0.8rem;
+    font-size: 1rem;
+}
+
+.login .submit-row {
+    margin: 6px 0 0;
+    padding: 18px;
+    text-align: center;
+    background: rgba(36, 22, 38, 0.55);
+    border: 1px solid rgba(183, 140, 74, 0.32);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.login .submit-row input[type="submit"] {
+    width: auto;
+    min-width: 172px;
+    padding: 0.72rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+/* Correccion de cabecera: evita que el logo del admin ocupe toda la pantalla. */
+#header {
+    min-height: 70px;
+    padding: 12px 24px;
+}
+
+#branding {
+    float: none;
+}
+
+.mythic-admin-branding {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    line-height: 1.05;
+}
+
+.mythic-admin-branding img {
+    width: 52px;
+    height: 52px;
+    max-width: 52px;
+    max-height: 52px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 1px solid rgba(183, 140, 74, 0.55);
+}
+
+.mythic-admin-branding h1 {
+    margin: 0;
+    color: #eee3cf;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mythic-admin-branding p {
+    margin: 0.15rem 0 0;
+    color: #b78c4a;
+    font-family: Arial, sans-serif;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+}
+
+#user-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    color: #eee3cf;
+}
+
+.theme-toggle,
+#user-tools button {
+    width: auto;
+    min-width: 34px;
+    min-height: 34px;
+    border: 1px solid rgba(183, 140, 74, 0.55);
+    border-radius: 999px;
+    background: rgba(238, 227, 207, 0.08);
+}
+
+/* Modo claro del admin: el boton nativo de Django cambia html[data-theme="light"]. */
+html[data-theme="light"] {
+    --primary: #8f2b3d;
+    --secondary: #f3dfc3;
+    --accent: #8c6228;
+    --primary-fg: #25131b;
+    --body-fg: #25131b;
+    --body-bg: #fff8ec;
+    --body-quiet-color: #5e514e;
+    --body-loud-color: #140c10;
+    --header-color: #fff4e3;
+    --header-branding-color: #fff4e3;
+    --header-bg: #27151d;
+    --header-link-color: #d7aa62;
+    --breadcrumbs-fg: #fff4e3;
+    --breadcrumbs-link-fg: #d7aa62;
+    --breadcrumbs-bg: #3a202c;
+    --link-fg: #7c1f32;
+    --link-hover-color: #25131b;
+    --link-selected-fg: #25131b;
+    --hairline-color: rgba(140, 98, 40, 0.28);
+    --border-color: rgba(140, 98, 40, 0.42);
+    --darkened-bg: #f3dfc3;
+    --selected-bg: rgba(183, 140, 74, 0.24);
+    --selected-row: rgba(183, 140, 74, 0.18);
+    --button-fg: #fff4e3;
+    --button-bg: #8f2b3d;
+    --button-hover-bg: #a93145;
+    color-scheme: light;
+}
+
+html[data-theme="light"] body {
+    color: #25131b;
+    background:
+        radial-gradient(circle at 18% 8%, rgba(143, 43, 61, 0.12), transparent 28rem),
+        radial-gradient(circle at 85% 22%, rgba(140, 98, 40, 0.14), transparent 22rem),
+        linear-gradient(180deg, #fff8ec 0%, #f4e2ca 48%, #fffaf1 100%);
+}
+
+html[data-theme="light"] #header {
+    background: #27151d;
+}
+
+html[data-theme="light"] .module,
+html[data-theme="light"] .inline-group,
+html[data-theme="light"] #content-related,
+html[data-theme="light"] .dashboard .module,
+html[data-theme="light"] .change-list .filtered #changelist,
+html[data-theme="light"] #changelist .actions,
+html[data-theme="light"] .submit-row {
+    color: #25131b;
+    background: linear-gradient(180deg, rgba(255, 248, 236, 0.98), rgba(238, 218, 190, 0.98));
+    border-color: rgba(140, 98, 40, 0.42);
+    box-shadow: 0 18px 42px rgba(97, 62, 32, 0.16);
+}
+
+html[data-theme="light"] #content h1,
+html[data-theme="light"] .module h2,
+html[data-theme="light"] .module caption,
+html[data-theme="light"] .inline-group h2 {
+    color: #25131b;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select,
+html[data-theme="light"] .vTextField {
+    color: #25131b;
+    background-color: rgba(255, 252, 245, 0.96);
+    border-color: rgba(140, 98, 40, 0.5);
+}
+
+html[data-theme="light"] .row1,
+html[data-theme="light"] .row2 {
+    background: rgba(255, 252, 245, 0.72);
+}
+
+html[data-theme="light"] tr:hover,
+html[data-theme="light"] #changelist table tbody tr:hover {
+    background: rgba(183, 140, 74, 0.18);
+}
+
+html[data-theme="light"] .login #container {
+    background: linear-gradient(180deg, rgba(255, 248, 236, 0.98), rgba(238, 218, 190, 0.98));
+}
+
+html[data-theme="light"] .login .form-row label {
+    color: #25131b;
+}
+

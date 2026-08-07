@@ -1,0 +1,142 @@
+﻿{% extends 'viajes/base.html' %}
+{% load static %}
+
+{% block title %}
+Inicio | Mythic Routers
+{% endblock %}
+
+{% block content %}
+
+<!-- Carrusel principal con imagenes destacadas del sitio. -->
+<div id="carruselPrincipal" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicadores inferiores del carrusel. -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+    </div>
+
+    <!-- Imagenes y textos del carrusel. -->
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+            <img src="{% static 'viajes/imagenes/tlantis.png' %}" class="d-block w-100 carousel-img" alt="Ciudad submarina Atlantis">
+            <div class="carousel-caption">
+                <h2>Vacaciones para almas curiosas</h2>
+                <p>Viajes imposibles, elegantes y un poco sombrios para quienes no temen cruzar la niebla.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'viajes/imagenes/wonderland.png' %}" class="d-block w-100 carousel-img" alt="Pais de las Maravillas">
+            <div class="carousel-caption">
+                <h2>Donde lo raro abre la puerta</h2>
+                <p>Entra en destinos donde cada esquina parece salida de un cuento torcido.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'viajes/imagenes/howards.png' %}" class="d-block w-100 carousel-img" alt="Castillo magico">
+            <div class="carousel-caption">
+                <h2>Tu proxima historia comienza aqui</h2>
+                <p>Reserva una experiencia que desafia la realidad con encanto oscuro y mucha imaginacion.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controles para cambiar de imagen en el carrusel. -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carruselPrincipal" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Anterior</span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#carruselPrincipal" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Siguiente</span>
+    </button>
+
+</div>
+
+<!-- Seccion de destinos destacados y ejemplo de alerta/modal con JavaScript. -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1>Destinos destacados</h1>
+        <p>Elige tu proxima aventura imposible.</p>
+
+        <!-- Este boton es controlado por main.js para mostrar alerta y modal. -->
+        <button type="button" class="btn btn-primary mt-3" id="portalAlertButton" data-modal-target="portalModal">
+            Aviso de viaje
+        </button>
+        <div id="homeAlertArea" class="alert-area mx-auto"></div>
+    </div>
+
+    <!-- Tarjetas HTML de ejemplo para cumplir con elementos visuales en un template. -->
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <img src="{% static 'viajes/imagenes/tlantis.png' %}" class="card-img-top destination-img" alt="Resort Atlantis">
+                <div class="card-body">
+                    <h2 class="card-title h4">Resort Atlantis</h2>
+                    <p class="card-text">Disfruta unas vacaciones inolvidables bajo el oceano.</p>
+                    <p class="fw-bold">Desde US$1,299</p>
+                    <a href="{% url 'destinos' %}" class="btn btn-primary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <img src="{% static 'viajes/imagenes/wonderland.png' %}" class="card-img-top destination-img" alt="Pais de las Maravillas">
+                <div class="card-body">
+                    <h2 class="card-title h4">Pais de las Maravillas</h2>
+                    <p class="card-text">Sigue el camino hacia un mundo completamente impredecible.</p>
+                    <p class="fw-bold">Desde US$899</p>
+                    <a href="{% url 'destinos' %}" class="btn btn-primary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <img src="{% static 'viajes/imagenes/howards.png' %}" class="card-img-top destination-img" alt="Intercambio en Hogwarts">
+                <div class="card-body">
+                    <h2 class="card-title h4">Intercambio en Hogwarts</h2>
+                    <p class="card-text">Aprende magia y vive una experiencia academica extraordinaria.</p>
+                    <p class="fw-bold">Desde US$1,599</p>
+                    <a href="{% url 'destinos' %}" class="btn btn-primary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Modal que se abre desde main.js al presionar Aviso de viaje. -->
+<div class="modal fade" id="portalModal" tabindex="-1" aria-labelledby="portalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content mythic-modal">
+            <div class="modal-header">
+                <h2 class="modal-title h4" id="portalModalLabel">Aviso del portal</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p>
+                    Antes de iniciar una ruta fantastica, confirma tu pase dimensional y permanece junto al guia asignado.
+                </p>
+                <p>
+                    Mythic Routers no se hace responsable por viajeros que acepten invitaciones de espejos parlantes.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

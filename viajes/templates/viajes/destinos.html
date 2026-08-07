@@ -1,0 +1,155 @@
+﻿{% extends 'viajes/base.html' %}
+{% load static %}
+
+{% block title %}
+Destinos | Mythic Routers
+{% endblock %}
+
+{% block content %}
+
+<!-- Pagina que muestra informacion guardada en el modelo Destino. -->
+<section class="container py-5">
+
+    <!-- Encabezado de la pagina. -->
+    <div class="text-center mb-5">
+        <h1>Destinos disponibles</h1>
+        <p>Estos destinos vienen directamente del modelo Destino guardado en la base de datos.</p>
+    </div>
+
+    <!-- Mensajes de confirmacion despues de enviar una solicitud de visita. -->
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dark mythic-alert" role="alert">
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Grid responsivo de destinos. -->
+    <div class="row g-4">
+
+        <!-- Recorre cada destino enviado desde la vista destinos. -->
+        {% for destino in destinos %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+
+                <!-- Muestra la imagen solo si el destino tiene una ruta guardada. -->
+                {% if destino.imagen %}
+                <img src="{% static destino.imagen %}" class="card-img-top destination-img" alt="{{ destino.nombre }}">
+                {% endif %}
+
+                <!-- Datos del modelo Destino. -->
+                <div class="card-body d-flex flex-column">
+                    <h2 class="card-title h4">{{ destino.nombre }}</h2>
+                    <p class="card-text">{{ destino.descripcion }}</p>
+                    <p class="fw-bold">US$ {{ destino.precio }}</p>
+
+                    <!-- Etiqueta opcional para destinos marcados como destacados en el admin. -->
+                    {% if destino.destacado %}
+                    <span class="badge text-bg-primary align-self-start mb-3">Destino destacado</span>
+                    {% endif %}
+
+                    <!-- Boton que baja al formulario y selecciona automaticamente este destino. -->
+                    <button
+                        type="button"
+                        class="btn btn-primary mt-auto destination-request-button"
+                        data-destino-id="{{ destino.id }}"
+                    >
+                        Solicitar visita
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <!-- Mensaje por si no hay datos en la base de datos. -->
+        <div class="col-12">
+            <p class="text-center">No hay destinos disponibles por el momento.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Formulario para que un posible cliente pida una visita de un vendedor. -->
+<section class="container pb-5" id="solicitudVisita">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="contact-form">
+
+                <!-- Titulo del formulario de solicitudes. -->
+                <div class="text-center mb-4">
+                    <h2>Solicitar visita de un vendedor</h2>
+                    <p>Dejanos tus datos y un asesor se pondra en contacto contigo para coordinar la visita.</p>
+                </div>
+
+                <form method="post" data-form-status="Enviando solicitud de visita...">
+                    {% csrf_token %}
+
+                    <!-- Destino de interes. -->
+                    <div class="mb-3">
+                        <label for="destino" class="form-label">Destino de interes</label>
+                        <select class="form-control" id="destino" name="destino" required>
+                            <option value="">Selecciona un destino</option>
+                            {% for destino in destinos %}
+                            <option value="{{ destino.id }}">{{ destino.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Nombre completo del posible cliente. -->
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre completo</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
+                    </div>
+
+                    <!-- Correo electronico del cliente. -->
+                    <div class="mb-3">
+                        <label for="correo" class="form-label">Correo electronico</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="correo"
+                            name="correo"
+                            placeholder="nombre@correo.com"
+                            autocomplete="email"
+                            inputmode="email"
+                            maxlength="254"
+                            aria-describedby="correoFeedback"
+                            data-email-validation
+                            required
+                        >
+                        <!-- Aviso actualizado por main.js mientras el usuario escribe. -->
+                        <div id="correoFeedback" class="email-validation-feedback" data-email-feedback aria-live="polite"></div>
+                    </div>
+
+                    <!-- Telefono para coordinar la visita. -->
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label">Telefono</label>
+                        <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="809-000-0000" required>
+                    </div>
+
+                    <!-- Direccion donde el vendedor puede visitar al cliente. -->
+                    <div class="mb-3">
+                        <label for="direccion" class="form-label">Direccion</label>
+                        <textarea class="form-control" id="direccion" name="direccion" rows="3" placeholder="Calle, sector, ciudad y referencia" required></textarea>
+                    </div>
+
+                    <!-- Comentarios opcionales para detalles extra. -->
+                    <div class="mb-4">
+                        <label for="comentarios" class="form-label">Comentarios opcionales</label>
+                        <textarea class="form-control" id="comentarios" name="comentarios" rows="4" placeholder="Horario preferido, dudas o detalles importantes"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Enviar solicitud
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+

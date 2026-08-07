@@ -1,0 +1,153 @@
+﻿{% extends 'viajes/base.html' %}
+
+{% block title %}
+Contacto | Mythic Routers
+{% endblock %}
+
+{% block content %}
+
+<!-- Pagina de contacto con formulario, mensajes de Django y redes sociales. -->
+<section class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- Encabezado del formulario. -->
+            <div class="text-center mb-5">
+                <h1>Contacto</h1>
+                <p>
+                    Cuentanos cual sera tu proximo destino imposible.
+                </p>
+            </div>
+
+            <!-- Mensajes enviados desde views.py despues de procesar el formulario. -->
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-dark mythic-alert" role="alert">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Formulario de contacto que envia un correo usando la vista contacto. -->
+            <form method="post" class="contact-form mb-5" data-form-status="Enviando mensaje de contacto...">
+
+                <!-- Token de seguridad obligatorio en formularios POST de Django. -->
+                {% csrf_token %}
+
+                <!-- Campo nombre. -->
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Escribe tu nombre"
+                        required
+                    >
+                </div>
+
+                <!-- Campo correo. -->
+                <div class="mb-3">
+                    <label for="correo" class="form-label">
+                        Correo electronico
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="correo"
+                        name="correo"
+                        placeholder="nombre@correo.com"
+                        autocomplete="email"
+                        inputmode="email"
+                        maxlength="254"
+                        aria-describedby="correoFeedback"
+                        data-email-validation
+                        required
+                    >
+                    <!-- Aviso actualizado por main.js mientras el usuario escribe. -->
+                    <div id="correoFeedback" class="email-validation-feedback" data-email-feedback aria-live="polite"></div>
+                </div>
+
+                <!-- Campo asunto. -->
+                <div class="mb-3">
+                    <label for="asunto" class="form-label">
+                        Asunto
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="asunto"
+                        name="asunto"
+                        placeholder="Motivo de tu mensaje"
+                        required
+                    >
+                </div>
+
+                <!-- Campo mensaje. -->
+                <div class="mb-3">
+                    <label for="mensaje" class="form-label">
+                        Mensaje
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="mensaje"
+                        name="mensaje"
+                        rows="5"
+                        placeholder="Escribe tu mensaje"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Enviar mensaje
+                </button>
+
+            </form>
+
+            <!-- Enlaces a redes sociales solicitados para el trabajo final. -->
+            <div class="social-panel text-center">
+                <h2 class="h4">Siguenos en redes</h2>
+                <p>Tambien puedes encontrarnos en nuestras plataformas digitales.</p>
+
+                <div class="social-links" aria-label="Redes sociales de Mythic Routers">
+                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">
+                        <i class="bi bi-twitter-x"></i>
+                        <span>X</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                        <span>Facebook</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+
+                    <a href="https://github.com/Darck-Key/Proyecto_Aether" target="_blank" rel="noopener noreferrer" aria-label="GitHub del proyecto">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+﻿{% extends 'viajes/base.html' %}
+{% load static %}
+
+{% block title %}
+Noticias | Mythic Routers
+{% endblock %}
+
+{% block content %}
+
+<!-- Pagina que muestra noticias guardadas en el modelo Noticia. -->
+<section class="container py-5 news-page">
+
+    <!-- Encabezado de la seccion. -->
+    <div class="text-center mb-5">
+        <h1>Noticias y art&iacute;culos</h1>
+        <p>Actualizaciones, recomendaciones y novedades de nuestras rutas fant&aacute;sticas.</p>
+    </div>
+
+    <!-- Grid responsivo de tarjetas de noticias. -->
+    <div class="row g-4">
+        <!-- Crea una tarjeta por cada noticia publicada enviada desde views.py. -->
+        {% for noticia in noticias %}
+        <div class="col-lg-6">
+            <article class="card h-100 news-card">
+
+                <!-- Imagen opcional de la noticia. -->
+                {% if noticia.imagen %}
+                <img src="{% static noticia.imagen %}" class="card-img-top destination-img" alt="{{ noticia.titulo }}">
+                {% endif %}
+
+                <!-- Informacion corta visible antes de abrir el modal. -->
+                <div class="card-body">
+                    <p class="news-meta mb-2">
+                        {{ noticia.fecha_publicacion|date:"d \d\e F \d\e Y" }} | {{ noticia.autor }}
+                    </p>
+                    <h2 class="card-title h4">{{ noticia.titulo }}</h2>
+                    <p class="card-text news-summary">{{ noticia.resumen }}</p>
+
+                    <!-- Boton de Bootstrap que abre el modal completo de esta noticia. -->
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#noticiaModal{{ noticia.id }}"
+                    >
+                        Leer noticia
+                    </button>
+                </div>
+            </article>
+        </div>
+        {% empty %}
+        <!-- Mensaje por si no hay noticias publicadas. -->
+        <div class="col-12">
+            <p class="text-center">No hay noticias publicadas por el momento.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</section>
+
+<!-- Modales: uno por cada noticia, para leer el contenido completo. -->
+{% for noticia in noticias %}
+<div class="modal fade" id="noticiaModal{{ noticia.id }}" tabindex="-1" aria-labelledby="noticiaModalLabel{{ noticia.id }}" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content mythic-modal">
+            <div class="modal-header">
+                <div>
+                    <p class="news-meta mb-1">{{ noticia.fecha_publicacion|date:"d \d\e F \d\e Y" }} | {{ noticia.autor }}</p>
+                    <h2 class="modal-title h4" id="noticiaModalLabel{{ noticia.id }}">{{ noticia.titulo }}</h2>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <!-- linebreaks conserva saltos de linea del texto guardado en la base de datos. -->
+            <div class="modal-body">
+                <p class="lead">{{ noticia.resumen }}</p>
+                <div class="news-content">
+                    {{ noticia.contenido|linebreaks }}
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,562 @@
+﻿/* Variables de color del tema oscuro/gotico. */
+:root {
+    --ink: #09080b;
+    --night: #141019;
+    --plum: #241626;
+    --wine: #7c1f32;
+    --blood: #a93145;
+    --bone: #eee3cf;
+    --fog: #b9ad9d;
+    --old-gold: #b78c4a;
+}
+
+* {
+    letter-spacing: 0;
+}
+
+/* Estilos generales del sitio. */
+body {
+    min-height: 100vh;
+    color: var(--bone);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(124, 31, 50, 0.22), transparent 28rem),
+        radial-gradient(circle at 90% 25%, rgba(183, 140, 74, 0.12), transparent 22rem),
+        linear-gradient(180deg, #09080b 0%, #141019 42%, #0d0b10 100%);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(238, 227, 207, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(238, 227, 207, 0.018) 1px, transparent 1px);
+    background-size: 36px 36px;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+/* Navegacion y footer. */
+.navbar.bg-dark,
+footer.bg-dark {
+    background: rgba(9, 8, 11, 0.96) !important;
+    border-color: rgba(183, 140, 74, 0.35);
+}
+
+.navbar {
+    border-bottom: 1px solid rgba(183, 140, 74, 0.35);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 1px solid rgba(183, 140, 74, 0.4);
+}
+
+.navbar-brand {
+    color: var(--bone) !important;
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    color: var(--fog) !important;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--old-gold) !important;
+}
+
+/* Carrusel de la pagina principal. */
+.carousel {
+    border-bottom: 1px solid rgba(183, 140, 74, 0.35);
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.65);
+}
+
+.carousel-img {
+    height: 540px;
+    object-fit: cover;
+    filter: grayscale(35%) contrast(118%) brightness(42%) sepia(18%);
+}
+
+.carousel-caption {
+    bottom: 18%;
+    text-shadow: 0 4px 22px rgba(0, 0, 0, 0.9);
+}
+
+.carousel-caption h2 {
+    max-width: 760px;
+    margin: 0 auto 0.75rem;
+    color: var(--bone);
+    font-size: clamp(2.2rem, 6vw, 4.9rem);
+    font-weight: 700;
+    line-height: 0.95;
+}
+
+.carousel-caption p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--fog);
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+}
+
+.carousel-indicators [data-bs-target] {
+    width: 34px;
+    height: 4px;
+    background-color: var(--old-gold);
+}
+
+section.container {
+    position: relative;
+}
+
+h1,
+h2,
+h3,
+.card-title {
+    color: var(--bone);
+}
+
+section h1 {
+    font-size: clamp(2rem, 4vw, 3.35rem);
+    font-weight: 700;
+}
+
+section p {
+    color: var(--fog);
+}
+
+/* Tarjetas reutilizadas en destinos y noticias. */
+.card {
+    overflow: hidden;
+    color: var(--bone);
+    background: linear-gradient(180deg, rgba(36, 22, 38, 0.96), rgba(15, 12, 17, 0.98));
+    border: 1px solid rgba(183, 140, 74, 0.38);
+    border-radius: 6px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.38);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(183, 140, 74, 0.72);
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.58);
+}
+
+.card-body {
+    padding: 1.35rem;
+}
+
+.card-text {
+    font-family: Arial, sans-serif;
+}
+
+.destination-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    filter: grayscale(28%) contrast(112%) brightness(70%);
+    border-bottom: 1px solid rgba(183, 140, 74, 0.3);
+}
+
+.fw-bold {
+    color: var(--old-gold) !important;
+}
+
+.btn-primary,
+.btn-primary:focus {
+    color: var(--bone);
+    background: linear-gradient(180deg, var(--blood), var(--wine));
+    border-color: rgba(183, 140, 74, 0.55);
+    border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(124, 31, 50, 0.32);
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.btn-primary:hover {
+    color: #fff7ea;
+    background: linear-gradient(180deg, #bd4054, #8c2338);
+    border-color: var(--old-gold);
+}
+
+.badge.text-bg-primary {
+    color: var(--ink) !important;
+    background-color: var(--old-gold) !important;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+}
+
+/* Formularios del sitio. */
+.form-control {
+    color: var(--bone);
+    background-color: rgba(9, 8, 11, 0.76);
+    border: 1px solid rgba(183, 140, 74, 0.45);
+    border-radius: 4px;
+}
+
+.form-control:focus {
+    color: var(--bone);
+    background-color: rgba(9, 8, 11, 0.9);
+    border-color: var(--old-gold);
+    box-shadow: 0 0 0 0.2rem rgba(183, 140, 74, 0.2);
+}
+
+.form-label {
+    color: var(--bone);
+    font-family: Arial, sans-serif;
+}
+
+footer {
+    border-top: 1px solid rgba(183, 140, 74, 0.35);
+}
+
+footer a:hover {
+    color: var(--old-gold) !important;
+}
+
+@media (max-width: 767px) {
+    .carousel-img {
+        height: 430px;
+    }
+
+    .carousel-caption {
+        bottom: 14%;
+    }
+
+    .destination-img {
+        height: 220px;
+    }
+}
+
+/* Seccion de noticias y modales. */
+.news-card {
+    min-height: 100%;
+}
+
+.news-meta {
+    color: var(--old-gold);
+    font-family: Arial, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+}
+
+.news-summary {
+    min-height: 4.5rem;
+}
+
+.mythic-modal {
+    color: var(--bone);
+    background: linear-gradient(180deg, rgba(36, 22, 38, 0.98), rgba(9, 8, 11, 0.98));
+    border: 1px solid rgba(183, 140, 74, 0.55);
+    border-radius: 6px;
+    box-shadow: 0 35px 90px rgba(0, 0, 0, 0.72);
+}
+
+.mythic-modal .modal-header,
+.mythic-modal .modal-footer {
+    border-color: rgba(183, 140, 74, 0.28);
+}
+
+.mythic-modal .lead,
+.news-content p {
+    color: var(--fog);
+}
+/* Formulario de contacto y redes sociales. */
+.contact-form,
+.social-panel {
+    padding: 1.5rem;
+    background: linear-gradient(180deg, rgba(36, 22, 38, 0.62), rgba(9, 8, 11, 0.72));
+    border: 1px solid rgba(183, 140, 74, 0.32);
+    border-radius: 6px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 1.25rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 132px;
+    padding: 0.75rem 1rem;
+    color: var(--bone);
+    background: rgba(9, 8, 11, 0.72);
+    border: 1px solid rgba(183, 140, 74, 0.42);
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.social-links a:hover {
+    color: var(--old-gold);
+    background: rgba(124, 31, 50, 0.36);
+    border-color: rgba(183, 140, 74, 0.8);
+    transform: translateY(-4px);
+}
+
+.social-links i {
+    font-size: 1.2rem;
+}
+.card.card-lit {
+    background: linear-gradient(180deg, rgba(52, 28, 52, 0.98), rgba(18, 13, 21, 0.98));
+}
+
+.mythic-alert {
+    color: #f8ead8;
+    background: linear-gradient(180deg, rgba(79, 18, 30, 0.92), rgba(48, 15, 28, 0.92));
+    border: 1px solid rgba(183, 140, 74, 0.58);
+    border-radius: 5px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+    font-family: Arial, sans-serif;
+}
+
+/* Avisos en vivo para confirmar si el formato del correo es valido. */
+.email-validation-feedback {
+    display: none;
+    margin-top: 0.5rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+}
+
+.email-validation-feedback.is-visible {
+    display: block;
+}
+
+.email-validation-feedback.email-valid {
+    color: #dff5df;
+    background-color: rgba(25, 89, 55, 0.62);
+    border-color: rgba(112, 198, 139, 0.7);
+}
+
+.email-validation-feedback.email-invalid {
+    color: #ffe1e1;
+    background-color: rgba(126, 28, 46, 0.68);
+    border-color: rgba(224, 108, 125, 0.76);
+}
+
+.form-control.email-valid-field {
+    border-color: #70c68b;
+}
+
+.form-control.email-invalid-field {
+    border-color: #e06c7d;
+}
+
+.alert-area {
+    max-width: 640px;
+}
+/* Panel del login personalizado. */
+.login-panel {
+    padding: 1.7rem;
+    background: linear-gradient(180deg, rgba(36, 22, 38, 0.78), rgba(9, 8, 11, 0.86));
+    border: 1px solid rgba(183, 140, 74, 0.38);
+    border-radius: 6px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.44);
+}
+/* Boton para cambiar entre modo claro y oscuro. */
+.theme-toggle-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    color: var(--bone);
+    background: rgba(9, 8, 11, 0.72);
+    border: 1px solid rgba(183, 140, 74, 0.42);
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+}
+
+.theme-toggle-button:hover {
+    color: var(--old-gold);
+    border-color: rgba(183, 140, 74, 0.8);
+}
+/* Tema claro activado desde main.js. */
+body[data-theme="light"] {
+    --ink: #fff8ec;
+    --night: #fff4e3;
+    --plum: #f3dfc3;
+    --wine: #8f2b3d;
+    --blood: #b84b5f;
+    --bone: #25131b;
+    --fog: #5e514e;
+    --old-gold: #8c6228;
+    color: var(--bone);
+    background:
+        radial-gradient(circle at 12% 8%, rgba(184, 75, 95, 0.16), transparent 26rem),
+        radial-gradient(circle at 85% 20%, rgba(140, 98, 40, 0.18), transparent 20rem),
+        linear-gradient(180deg, #fff8ec 0%, #f5e4cf 46%, #ead5ba 100%);
+}
+
+body[data-theme="light"]::before {
+    background-image:
+        linear-gradient(rgba(39, 21, 29, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(39, 21, 29, 0.035) 1px, transparent 1px);
+}
+
+body[data-theme="light"] .navbar.bg-dark,
+body[data-theme="light"] footer.bg-dark {
+    background: rgba(39, 21, 29, 0.96) !important;
+}
+
+body[data-theme="light"] .card,
+body[data-theme="light"] .contact-form,
+body[data-theme="light"] .social-panel,
+body[data-theme="light"] .login-panel,
+body[data-theme="light"] .mythic-modal {
+    color: #25131b;
+    background: linear-gradient(180deg, rgba(255, 248, 236, 0.98), rgba(236, 215, 188, 0.98));
+    border-color: rgba(140, 98, 40, 0.5);
+    box-shadow: 0 18px 44px rgba(97, 62, 32, 0.2);
+}
+
+body[data-theme="light"] h1,
+body[data-theme="light"] h2,
+body[data-theme="light"] h3,
+body[data-theme="light"] .card-title,
+body[data-theme="light"] .form-label {
+    color: #25131b;
+}
+
+body[data-theme="light"] section p,
+body[data-theme="light"] .card-text,
+body[data-theme="light"] .mythic-modal .lead,
+body[data-theme="light"] .news-content p {
+    color: #5e514e;
+}
+
+body[data-theme="light"] .form-control {
+    color: #25131b;
+    background-color: rgba(255, 252, 245, 0.9);
+    border-color: rgba(140, 98, 40, 0.5);
+}
+
+body[data-theme="light"] .social-links a,
+body[data-theme="light"] .theme-toggle-button {
+    color: #25131b;
+    background: rgba(255, 252, 245, 0.88);
+    border-color: rgba(140, 98, 40, 0.45);
+}
+
+body[data-theme="light"] .mythic-alert {
+    color: #25131b;
+    background: linear-gradient(180deg, rgba(255, 248, 236, 0.96), rgba(236, 215, 188, 0.96));
+    border-color: rgba(140, 98, 40, 0.62);
+    box-shadow: 0 12px 28px rgba(97, 62, 32, 0.16);
+}
+
+body[data-theme="light"] .email-validation-feedback.email-valid {
+    color: #123d26;
+    background-color: #e1f4e7;
+    border-color: #4d9366;
+}
+
+body[data-theme="light"] .email-validation-feedback.email-invalid {
+    color: #651829;
+    background-color: #f9e0e5;
+    border-color: #b94e64;
+}
+
+body[data-theme="light"] .destination-img,
+body[data-theme="light"] .carousel-img {
+    filter: contrast(105%) brightness(86%) sepia(8%);
+}
+/* Ajustes de contraste para que la navegacion se lea bien en ambos temas. */
+.navbar-brand,
+.navbar-brand span {
+    color: #fff4e3 !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.navbar .nav-link {
+    color: rgba(255, 244, 227, 0.72) !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--old-gold) !important;
+}
+
+body[data-theme="light"] .navbar.bg-dark {
+    background: rgba(39, 21, 29, 0.98) !important;
+}
+
+body[data-theme="light"] .navbar-brand,
+body[data-theme="light"] .navbar-brand span {
+    color: #fff4e3 !important;
+}
+
+body[data-theme="light"] .navbar .nav-link {
+    color: rgba(255, 244, 227, 0.72) !important;
+}
+
+body[data-theme="light"] .navbar .nav-link:hover,
+body[data-theme="light"] .navbar .nav-link.active {
+    color: #d7aa62 !important;
+}
+
+body[data-theme="light"] .theme-toggle-button {
+    color: #25131b;
+    background: #fff8ec;
+    border-color: rgba(183, 140, 74, 0.72);
+    box-shadow: 0 8px 20px rgba(9, 8, 11, 0.22);
+}
+
+body[data-theme="light"] .theme-toggle-button:hover {
+    color: #7c1f32;
+    background: #ffffff;
+    border-color: #b78c4a;
+}
+/* Ajustes finales del carrusel: el texto queda claro aunque el sitio este en modo claro. */
+.carousel-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(9, 8, 11, 0.78), rgba(9, 8, 11, 0.35));
+}
+
+.carousel-caption {
+    z-index: 2;
+}
+
+.carousel-caption h2,
+body[data-theme="light"] .carousel-caption h2 {
+    color: #fff4e3 !important;
+    text-shadow: 0 5px 28px rgba(0, 0, 0, 0.98), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+.carousel-caption p,
+body[data-theme="light"] .carousel-caption p {
+    color: #eee3cf !important;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.96);
+}
+
+body[data-theme="light"] .carousel-img {
+    filter: grayscale(12%) contrast(112%) brightness(48%) sepia(10%);
+}
+

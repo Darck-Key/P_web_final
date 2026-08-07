@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | Administración Mythic Routers{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'viajes/css/admin.css' %}?v=dark">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name" class="mythic-admin-branding">
+    <a href="{% url 'admin:index' %}">Mythic Routers</a>
+    <span>Administración</span>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+<a class="mythic-view-site" href="/">Ver sitio</a>
+{% endblock %}

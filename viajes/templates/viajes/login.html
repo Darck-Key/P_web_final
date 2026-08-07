@@ -1,0 +1,75 @@
+﻿{% extends 'viajes/base.html' %}
+
+{% block title %}
+Iniciar sesi&oacute;n | Mythic Routers
+{% endblock %}
+
+{% block content %}
+
+<!-- Login personalizado que usa LoginView de Django para entrar al admin. -->
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="login-panel">
+
+                <!-- Titulo e instruccion para el usuario administrador. -->
+                <div class="text-center mb-4">
+                    <h1>Iniciar sesi&oacute;n</h1>
+                    <p>Accede con el usuario administrador para entrar al panel de Django.</p>
+                </div>
+
+                <!-- Mensaje de error si Django no reconoce el usuario o contrasena. -->
+                {% if form.errors %}
+                <div class="alert alert-dark mythic-alert" role="alert">
+                    Usuario o contrase&ntilde;a incorrectos. Int&eacute;ntalo de nuevo.
+                </div>
+                {% endif %}
+
+                <!-- Formulario conectado al sistema de autenticacion de Django. -->
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- next indica a donde se redirige al usuario despues de iniciar sesion. -->
+                    <input type="hidden" name="next" value="{{ request.GET.next|default:'/admin/' }}">
+
+                    <!-- Campo usuario. -->
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Usuario</label>
+                        <input
+                            type="text"
+                            name="username"
+                            autofocus
+                            autocapitalize="none"
+                            autocomplete="username"
+                            maxlength="150"
+                            required
+                            id="id_username"
+                            class="form-control"
+                            placeholder="Nombre de usuario"
+                        >
+                    </div>
+
+                    <!-- Campo contrasena. -->
+                    <div class="mb-4">
+                        <label for="id_password" class="form-label">Contrase&ntilde;a</label>
+                        <input
+                            type="password"
+                            name="password"
+                            autocomplete="current-password"
+                            required
+                            id="id_password"
+                            class="form-control"
+                            placeholder="Contrase&ntilde;a"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Entrar al admin
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

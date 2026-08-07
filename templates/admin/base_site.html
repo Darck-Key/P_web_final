@@ -1,0 +1,24 @@
+﻿{% extends "admin/base.html" %}
+{% load static %}
+
+<!-- Personalizacion visual del panel de administracion de Django. -->
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'viajes/css/admin.css' %}?v=dark3">
+{% endblock %}
+
+<!-- Nombre que aparece en la cabecera del admin. -->
+{% block branding %}
+<div class="mythic-admin-branding">
+    <img src="{% static 'viajes/imagenes/logo.png' %}" alt="Logo Mythic Routers">
+    <div>
+        <h1 id="site-name">Mythic Routers</h1>
+        <p>Administraci&oacute;n</p>
+    </div>
+</div>
+{% endblock %}
+
+<!-- Titulo que se muestra en la pestana del navegador. -->
+{% block title %}Administraci&oacute;n | Mythic Routers{% endblock %}
+
+
